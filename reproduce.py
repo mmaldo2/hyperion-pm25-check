@@ -229,6 +229,13 @@ def main():
     p(f"      within 150 miles, no Monroe:   {summarize(st, [a for a in within(150) if a != MONROE], jmean)}")
     full = [a for a in within(150) if st[a]["last"] >= OFF_END - timedelta(days=5)]
     p(f"      within 150 miles, only monitors still reporting in the last five days: {summarize(st, full, jmean)}")
+    # Matched hours: official monitors averaged only over clock hours in which the Johnese monitor reported
+    jhours = set(hourly_means(j_end))
+    def matched(a):
+        return mean(v for t, v in off[a].items() if OFF_START <= t <= OFF_END and central(t) in jhours)
+    p(f"   Counting only hours when the Johnese monitor was reporting (it was offline Sept. 11 to 24):")
+    p(f"      Monroe:                        {matched(MONROE):.2f}")
+    p(f"      within 150 miles:              mean {mean(matched(a) for a in within(150)):.2f}")
     st_pub, _ = site_stats(off, sites, OFF_END_PUB)
     jpub_mean = mean(v for _, v in between(J, None, PUBLICATION_DAY_END))
     ok_pub = [a for a in st_pub if st_pub[a]["cov"] >= MIN_COVERAGE]

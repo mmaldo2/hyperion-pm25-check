@@ -44,6 +44,9 @@ Johnese monitor: 167647 readings, first 2026-07-22 13:26:00, last 2026-11-29 23:
       ten nearest:                   10 monitors | mean  9.51 | median  9.15 | range  8.08 to 11.39 | 5 above the Johnese average, 5 below
       within 150 miles, no Monroe:    6 monitors | mean  9.04 | median  8.60 | range  8.08 to 11.06 | 2 above the Johnese average, 4 below
       within 150 miles, only monitors still reporting in the last five days:  6 monitors | mean  8.76 | median  8.60 | range  8.08 to  9.80 | 2 above the Johnese average, 4 below
+   Counting only hours when the Johnese monitor was reporting (it was offline Sept. 11 to 24):
+      Monroe:                        9.20
+      within 150 miles:              mean 9.10
    Through Nov. 23 instead (Johnese average 9.32, Monroe 9.59):
       within 150 miles:               7 monitors | mean  9.18 | median  8.95 | range  8.03 to 11.06 | 3 above the Johnese average, 4 below
       within 200 miles:              20 monitors | mean  8.77 | median  8.50 | range  7.01 to 11.65 | 5 above the Johnese average, 15 below

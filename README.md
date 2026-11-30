@@ -76,7 +76,7 @@ An earlier draft of this comparison used ten monitors drawn from the subset of A
 - **Repeated hour.** Clocks went back on Nov. 1, so 1:00 to 1:59 am occurred twice. AirCasting returns both sets of readings for the AirBeam units, and both are kept. Dropping one set changes the Johnese averages by less than 0.01.
 - **Monitors that stop early.** Shreveport Airport has no hours after Nov. 20, and Karnack and Texarkana New Boston have none after Nov. 26. November was the cleanest month, so a monitor missing late-November hours reads slightly higher than it otherwise would.
 - **Negative values.** AirNow publishes small negative hourly values from some instruments when concentrations are near zero. They are kept as published.
-- **Outage.** The Johnese monitor has almost no readings from Sept. 11 to Sept. 24.
+- **Outage.** The Johnese monitor has almost no readings from Sept. 11 to Sept. 24. Averaging the official monitors only over the hours when the Johnese monitor reported gives 9.2 for Monroe and 9.1 for the seven within 150 miles, against 9.1 at the Johnese home.
 - **The four units disagree.** The three other units average 3.0 to 3.8 against 9.1 at the Johnese home, while tracking its day-to-day movements. This data cannot say which is closer to the truth.
 - **Preliminary official data.** AirNow values are real-time data that agencies may later revise.
 - **Different instruments and settings.** The official monitors are regulatory-grade instruments, many of them in or near towns and cities. The AirBeam units are low-cost optical sensors at rural homes. Nothing here establishes the AirBeam units' accuracy against a reference monitor, and optical sensors of this kind respond weakly to coarse dust.
