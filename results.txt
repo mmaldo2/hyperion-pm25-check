@@ -1,0 +1,94 @@
+PM2.5 near Holly Ridge, Louisiana: figures and how they are computed
+Johnese monitor: 167647 readings, first 2026-07-22 13:26:00, last 2026-11-29 23:59:00
+
+1. Regional comparison, July 22 (Johnese monitor's first reading) through Nov. 29
+   Johnese home, average of all readings:   9.14
+   Monroe, the nearest official monitor:    9.37
+   Official monitors within 150 miles:       7 monitors | mean  9.09 | median  8.78 | range  8.08 to 11.06 | 3 above the Johnese average, 4 below
+   Official monitors within 200 miles:      20 monitors | mean  8.69 | median  8.40 | range  6.93 to 11.39 | 5 above the Johnese average, 15 below
+
+   Every AirNow site within 205 miles that reported hourly PM2.5 in the period (3132 hours):
+      site                         state miles  average  hours reported   last hour reported (UTC)
+      Monroe                       LA       23     9.37             97%   2026-11-30 05:00
+      Hinds CC                     MS       85     9.80            100%   2026-11-30 05:00
+      Jackson NCORE                MS       87     8.10            100%   2026-11-30 05:00
+      Cleveland                    MS       99     8.78             95%   2026-11-30 05:00
+      Shreveport Airport           LA      122    11.06             87%   2026-11-20 14:00
+      Karnack                      TX      146     8.42             93%   2026-11-26 19:00
+      Capitol                      LA      147     8.08             97%   2026-11-30 05:00
+      ADEQ-DSR                     AR      152    11.39             94%   2026-11-30 05:00
+      Texarkana New Boston         TX      153     8.94             94%   2026-11-26 19:00
+      PARR                         AR      157    11.19             98%   2026-11-30 05:00
+      Lafayette                    LA      162     7.20             99%   2026-11-30 05:00
+      French Settlement            LA      162     9.07             84%   2026-11-30 05:00
+      Hattiesburg                  MS      163     8.32             99%   2026-11-30 05:00
+      Hernando                     MS      184     8.37            100%   2026-11-30 05:00
+      Westlake                     LA      185     7.15             98%   2026-11-30 05:00
+      Kenner                       LA      192     7.38             99%   2026-11-30 05:00
+      Vinton                       LA      196     7.56             95%   2026-11-30 05:00
+      Ward                         AL      198     6.93             96%   2026-11-30 05:00
+      I-610 New Orleans Near Road  LA      199     8.20             96%   2026-11-30 05:00
+      City Park                    LA      199    15.85             15%   2026-08-11 16:00   <- excluded, under 75% of hours
+      Thibodaux                    LA      200     8.50             97%   2026-11-30 05:00
+      Marion                       AR      201    10.46             94%   2026-11-30 04:00
+      Waveland                     MS      205     7.70             99%   2026-11-30 05:00
+   Listed by AirNow for PM2.5 but no hourly PM2.5 in the period: El Dorado (AR, 75 mi, active); Alexandria (LA, 105 mi, inactive); Port Allen (LA, 144 mi, active); Madisonville (LA, 170 mi, active); Gaston (AL, 202 mi, inactive)
+
+   The same comparison under other choices:
+      within 100 miles:               4 monitors | mean  9.01 | median  9.08 | range  8.10 to  9.80 | 2 above the Johnese average, 2 below
+      within 125 miles:               5 monitors | mean  9.42 | median  9.37 | range  8.10 to 11.06 | 3 above the Johnese average, 2 below
+      within 150 miles:               7 monitors | mean  9.09 | median  8.78 | range  8.08 to 11.06 | 3 above the Johnese average, 4 below
+      within 175 miles:              13 monitors | mean  9.21 | median  8.94 | range  7.20 to 11.39 | 5 above the Johnese average, 8 below
+      within 200 miles:              20 monitors | mean  8.69 | median  8.40 | range  6.93 to 11.39 | 5 above the Johnese average, 15 below
+      within 205 miles:              22 monitors | mean  8.73 | median  8.40 | range  6.93 to 11.39 | 6 above the Johnese average, 16 below
+      ten nearest:                   10 monitors | mean  9.51 | median  9.15 | range  8.08 to 11.39 | 5 above the Johnese average, 5 below
+      within 150 miles, no Monroe:    6 monitors | mean  9.04 | median  8.60 | range  8.08 to 11.06 | 2 above the Johnese average, 4 below
+      within 150 miles, only monitors still reporting in the last five days:  6 monitors | mean  8.76 | median  8.60 | range  8.08 to  9.80 | 2 above the Johnese average, 4 below
+   Through Nov. 23 instead (Johnese average 9.32, Monroe 9.59):
+      within 150 miles:               7 monitors | mean  9.18 | median  8.95 | range  8.03 to 11.06 | 3 above the Johnese average, 4 below
+      within 200 miles:              20 monitors | mean  8.77 | median  8.50 | range  7.01 to 11.65 | 5 above the Johnese average, 15 below
+
+   Monthly averages (Johnese / Monroe), by local calendar month:
+      2026-07:  11.43 / 12.97
+      2026-08:  11.05 / 11.66
+      2026-09:  10.12 / 10.06
+      2026-10:   8.53 /  8.51
+      2026-11:   6.47 /  6.16
+
+2. EPA 24-hour standard is 35 (annual standard is 9.0)
+   Highest calendar-day average at the Johnese home: 21.18 on 2026-08-20
+   Days above 35:                                    0 of 120
+
+3. Johnese record at publication (Nov. 23)
+   Average through end of day Nov. 23:               9.32
+   Average through 5:17 pm Nov. 23:                  9.33
+   Share of hourly averages at or above 9:           48.4%  (2655 hours)
+   Share of individual readings at or above 9:       52.2%
+   Average since Oct. 1, through Nov. 29:            7.53
+
+4. The three other Holly Ridge units, each over its own record through Nov. 29
+   unit_1969363  average 3.05 | last reading 2026-11-29 23:59:00 | 54.7% of readings in runs of 2+ hours at one value | Johnese average is 3.00 times this | daily correlation with Johnese unit 0.79 (115 days)
+   unit_1969351  average 3.68 | last reading 2026-09-24 10:25:00 | 38.6% of readings in runs of 2+ hours at one value | Johnese average is 2.49 times this | daily correlation with Johnese unit 0.74 (46 days)
+   unit_1969379  average 3.83 | last reading 2026-11-29 23:59:00 | 36.6% of readings in runs of 2+ hours at one value | Johnese average is 2.39 times this | daily correlation with Johnese unit 0.95 (115 days)
+   johnese       average 9.14 | last reading 2026-11-29 23:59:00 |  0.5% of readings in runs of 2+ hours at one value
+   All AirBeam readings are whole numbers, so long runs at one value are expected when levels are low.
+
+5. Johnese running average from the first reading (average of all readings up to each moment)
+   Peak after the first two days:                    11.54 at 2026-07-31 11:46:00
+   Last moment it was 11.75 or higher:               2026-07-23 13:08:00
+   Value at end of day Nov. 23:                      9.32
+   End dates (July 24 on) where the average from the first reading rounds to 11.8: none
+
+6. Share of hourly values at or above 9 since July 22, as of each date (Johnese hourly averages / Monroe hourly values)
+   through Aug. 31   Johnese  67.4% | Monroe  76.5%
+   through Sept. 30  Johnese  63.3% | Monroe  66.2%
+   through Oct. 31   Johnese  55.6% | Monroe  57.9%
+   through Nov. 23   Johnese  48.4% | Monroe  50.6%
+   through Nov. 29   Johnese  46.3% | Monroe  48.4%
+   Days from July 29 on when Monroe's share was below the Johnese share: 0
+
+7. Short spikes at the Johnese home
+   Highest single reading:                           252 at 2026-08-26 21:30:00
+   Highest hourly average:                           82.7 in the hour beginning 2026-08-20 13:00:00 (Monroe that hour: 11.2)
+   Readings above 35:                                636 of 167647 (0.38%)
+   Average through Nov. 29 without them:             8.96 (with them: 9.14)
