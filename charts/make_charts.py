@@ -18,7 +18,7 @@ plt.rcParams.update({"font.family":"Inter","font.size":10,"axes.spines.top":Fals
     "figure.facecolor":"white","axes.facecolor":"white","savefig.facecolor":"white"})
 BLUE,ORANGE,GRAY,INK,INK2="#257de0","#f47230","#9a9a9a","#191919","#666666"
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"")
-SRC="Data: AirCasting (Gulf States Newsroom monitors) and EPA AirNow hourly files, July 22 to Nov. 29, 2026. PM2.5 in µg/m³."
+SRC=f"Data: AirCasting (Gulf States Newsroom monitors) and EPA AirNow hourly files, July 22 to {R.END_LABEL}, 2026. PM2.5 in µg/m³."
 mean=R.mean
 J=R.between(R.load_airbeam("johnese"),None,R.END); sites=R.load_sites(); off=R.load_official()
 stt,_=R.site_stats(off,sites,R.OFF_END)
@@ -35,12 +35,12 @@ def frame(title,sub,figsize=(8,4.6),top=0.80):
     return fig,ax
 def datefmt(ax):
     ax.xaxis.set_major_locator(mdates.MonthLocator()); ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
-    ax.set_xlim(datetime(2026,7,20),datetime(2026,12,2))
+    ax.set_xlim(datetime(2026,7,20),R.END+timedelta(days=3))
 
 # ---- 1. nearby monitors
 rows=[(f"{stt[a]['site'].replace('Capitol','Capitol, Baton Rouge')}, {stt[a]['state']}  ·  {stt[a]['miles']:.0f} mi",stt[a]["avg"],False) for a in seven]
 rows.append(("Johnese home, Holly Ridge  ·  newsroom monitor",jmean,True)); rows.sort(key=lambda r:r[1])
-fig,ax=frame("The newsroom's monitor reads like the official monitors around it","Average PM2.5, July 22 to Nov. 29, 2026. Official monitors are the seven reporting within 150 miles of Holly Ridge.",figsize=(8,4.6),top=0.80)
+fig,ax=frame("The newsroom's monitor reads like the official monitors around it",f"Average PM2.5, July 22 to {R.END_LABEL}, 2026. Official monitors are the seven reporting within 150 miles of Holly Ridge.",figsize=(8,4.6),top=0.80)
 fig.subplots_adjust(left=0.41,right=0.93,bottom=0.17)
 y=range(len(rows))
 ax.barh(list(y),[r[1] for r in rows],height=0.52,color=[BLUE if r[2] else "#b9b9b9" for r in rows])
@@ -61,7 +61,7 @@ def weekly(h,need):
     return {k:mean(v) for k,v in g.items() if len(v)>=need}
 jw=weekly(J,0.5*7*1440); ow={a:weekly(L[a].items(),0.5*168) for a in seven}
 weeks=sorted(set().union(*[set(x) for x in ow.values()]))
-weeks=[w for w in weeks if date(2026,7,27)<=w<=date(2026,11,23)]
+weeks=[w for w in weeks if date(2026,7,27)<=w<=R.END.date()-timedelta(days=6)]
 lo=[min(ow[a][w] for a in seven if w in ow[a]) for w in weeks]; hi=[max(ow[a][w] for a in seven if w in ow[a]) for w in weeks]
 mid=lambda w: datetime(w.year,w.month,w.day)+timedelta(days=3.5)
 fig,ax=frame("Holly Ridge rose and fell with the rest of the region","Weekly average PM2.5. The shaded band spans the seven official monitors within 150 miles.",top=0.74)
@@ -122,7 +122,7 @@ def daily(name):
     for t,v in rows: g[t.date()].append(v)
     return {k:mean(v) for k,v in g.items() if len(v)>=720}
 dj=daily("johnese"); others={n:daily(n) for n in ("unit_1969379","unit_1969363","unit_1969351")}
-alld=[date(2026,7,22)+timedelta(days=i) for i in range(131)]
+alld=[date(2026,7,22)+timedelta(days=i) for i in range((R.END.date()-date(2026,7,22)).days+1)]
 fig,ax=frame("The newsroom's other three monitors read less than half as high","Daily average PM2.5 at each of the four Holly Ridge units. The story reports figures from one.")
 first=True
 for n,d in others.items():

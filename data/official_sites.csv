@@ -1,29 +1,29 @@
 aqs_id,site,state,county,latitude,longitude,airnow_status,hours_in_snapshot
-220730004,Monroe,LA,Ouachita,32.509701,-92.046097,Active,3043
+220730004,Monroe,LA,Ouachita,32.509701,-92.046097,Active,3233
 051390006,El Dorado,AR,Union,33.220403,-92.672089,Active,0
-280490021,Hinds CC,MS,Hinds,32.346734,-90.225762,Active,3169
-280490020,Jackson NCORE,MS,Hinds,32.329042,-90.182659,Active,3164
-280110002,Cleveland,MS,Bolivar,33.750833,-90.734167,Active,3005
+280490021,Hinds CC,MS,Hinds,32.346734,-90.225762,Active,3357
+280490020,Jackson NCORE,MS,Hinds,32.329042,-90.182659,Active,3354
+280110002,Cleveland,MS,Bolivar,33.750833,-90.734167,Active,3193
 220790002,Alexandria,LA,Rapides,31.1679,-92.3969,Inactive,0
 220150008,Shreveport Airport,LA,Bossier,32.5364,-93.7492,Active,2757
 221210001,Port Allen,LA,West Baton Rouge,30.5019,-91.2111,Active,0
-482030002,Karnack,TX,Harrison,32.6706,-94.1681,Active,2962
-220330009,Capitol,LA,East Baton Rouge,30.4622,-91.1769,Active,3058
-051191008,ADEQ-DSR,AR,Pulaski,34.681156,-92.328501,Active,2988
-480371031,Texarkana New Boston,TX,Bowie,33.435489,-94.075671,Active,2972
-051190007,PARR,AR,Pulaski,34.756058,-92.281034,Active,3105
-220550007,Lafayette,LA,Lafayette,30.2258,-92.042801,Active,3140
-220630002,French Settlement,LA,Livingston,30.315,-90.8114,Active,2664
-280350004,Hattiesburg,MS,Forrest,31.323995,-89.292219,Active,3160
+482030002,Karnack,TX,Harrison,32.6706,-94.1681,Active,2964
+220330009,Capitol,LA,East Baton Rouge,30.4622,-91.1769,Active,3248
+051191008,ADEQ-DSR,AR,Pulaski,34.681156,-92.328501,Active,3172
+480371031,Texarkana New Boston,TX,Bowie,33.435489,-94.075671,Active,2974
+051190007,PARR,AR,Pulaski,34.756058,-92.281034,Active,3266
+220550007,Lafayette,LA,Lafayette,30.2258,-92.042801,Active,3330
+220630002,French Settlement,LA,Livingston,30.315,-90.8114,Active,2853
+280350004,Hattiesburg,MS,Forrest,31.323995,-89.292219,Active,3349
 221030002,Madisonville,LA,St. Tammany,30.4293,-90.1997,Active,0
-280330002,Hernando,MS,De Soto,34.820633,-89.987782,Active,3169
-220190008,Westlake,LA,Calcasieu,30.2625,-93.285,Active,3130
-220511001,Kenner,LA,Jefferson,30.0411,-90.2728,Active,3142
-220190009,Vinton,LA,Calcasieu,30.2278,-93.5797,Active,3020
-011190003,Ward,AL,Sumter,32.36253,-88.27792,Active,3067
-220710021,I-610 New Orleans Near Road,LA,Orleans,29.996013,-90.11819,Active,3061
+280330002,Hernando,MS,De Soto,34.820633,-89.987782,Active,3356
+220190008,Westlake,LA,Calcasieu,30.2625,-93.285,Active,3315
+220511001,Kenner,LA,Jefferson,30.0411,-90.2728,Active,3330
+220190009,Vinton,LA,Calcasieu,30.2278,-93.5797,Active,3208
+011190003,Ward,AL,Sumter,32.36253,-88.27792,Active,3253
+220710021,I-610 New Orleans Near Road,LA,Orleans,29.996013,-90.11819,Active,3240
 220710012,City Park,LA,Orleans,29.9933,-90.1014,Active,518
-220570004,Thibodaux,LA,Lafourche,29.7639,-90.7653,Active,3073
-050350005,Marion,AR,Crittenden,35.197156,-90.193178,Active,2995
+220570004,Thibodaux,LA,Lafourche,29.7639,-90.7653,Active,3262
+050350005,Marion,AR,Crittenden,35.197156,-90.193178,Active,3183
 011190002,Gaston,AL,Sumter,32.363899,-88.201897,Inactive,0
-280450003,Waveland,MS,Hancock,30.300917,-89.395954,Active,3144
+280450003,Waveland,MS,Hancock,30.300917,-89.395954,Active,3333

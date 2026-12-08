@@ -35,15 +35,17 @@ MIN_COVERAGE = 0.75           # an official monitor is used if it reported at le
 # Periods. The Johnese monitor's first reading is 1:26 pm Central (CDT) on July 22, 2026.
 PUBLICATION_DAY_END = datetime(2026, 11, 23, 23, 59, 59)   # story published Nov. 23, 2026
 PUBLICATION_TIME = datetime(2026, 11, 23, 17, 17)          # time shown on the article page (5:17 pm CST)
-END = datetime(2026, 11, 29, 23, 59, 59)                   # last complete day in the snapshot
+END = datetime(2026, 12, 7, 23, 59, 59)                    # last complete day in the snapshot
+END_LABEL = "Dec. 7"
 OCT1 = datetime(2026, 10, 1)
 SNAPSHOT_FROM = datetime(2026, 7, 20)
-SNAPSHOT_TO = datetime(2026, 11, 30)                       # exclusive
+SNAPSHOT_TO = datetime(2026, 12, 8)                        # exclusive
 
 # The same periods for official monitors, as UTC hour beginnings.
 OFF_START = datetime(2026, 7, 22, 18)       # hour beginning 1 pm CDT July 22, which contains the first Johnese reading
-OFF_END = datetime(2026, 11, 30, 5)         # hour beginning 11 pm CST Nov. 29
+OFF_END = datetime(2026, 12, 8, 5)          # hour beginning 11 pm CST Dec. 7
 OFF_END_PUB = datetime(2026, 11, 24, 5)     # hour beginning 11 pm CST Nov. 23
+AFTER_PUB = datetime(2026, 11, 24)          # first full day after publication
 DST_ENDS_UTC = datetime(2026, 11, 1, 7)     # clocks went back at 2 am CDT on Nov. 1
 
 
@@ -208,7 +210,7 @@ def main():
     st, total = site_stats(off, sites, OFF_END)
     ok = sorted((a for a in st if st[a]["cov"] >= MIN_COVERAGE), key=lambda a: st[a]["miles"])
     within = lambda mi: [a for a in ok if st[a]["miles"] <= mi]
-    p("1. Regional comparison, July 22 (Johnese monitor's first reading) through Nov. 29")
+    p(f"1. Regional comparison, July 22 (Johnese monitor's first reading) through {END_LABEL}")
     p(f"   Johnese home, average of all readings:   {jmean:.2f}")
     p(f"   Monroe, the nearest official monitor:    {st[MONROE]['avg']:.2f}")
     p(f"   Official monitors within 150 miles:      {summarize(st, within(150), jmean)}")
@@ -236,6 +238,12 @@ def main():
     p(f"   Counting only hours when the Johnese monitor was reporting (it was offline Sept. 11 to 24):")
     p(f"      Monroe:                        {matched(MONROE):.2f}")
     p(f"      within 150 miles:              mean {mean(matched(a) for a in within(150)):.2f}")
+    # Same clock hours at both sites: hours in which the Johnese monitor and Monroe both reported
+    jh_m = hourly_means(j_end)
+    mon_m = {central(t): v for t, v in off[MONROE].items() if OFF_START <= t <= OFF_END}
+    for label, end in [("5:17 pm Nov. 23", PUBLICATION_TIME), (END_LABEL, END)]:
+        both = [k for k in jh_m if k in mon_m and k <= end]
+        p(f"   Hours when both reported, through {label}: {len(both)} hours | Johnese {mean(jh_m[k] for k in both):.2f} | Monroe {mean(mon_m[k] for k in both):.2f}")
     st_pub, _ = site_stats(off, sites, OFF_END_PUB)
     jpub_mean = mean(v for _, v in between(J, None, PUBLICATION_DAY_END))
     ok_pub = [a for a in st_pub if st_pub[a]["cov"] >= MIN_COVERAGE]
@@ -264,11 +272,12 @@ def main():
     p(f"   Average through 5:17 pm Nov. 23:                  {mean(v for _, v in j_pubt):.2f}")
     p(f"   Share of hourly averages at or above 9:           {100 * sum(1 for v in h.values() if v >= 9) / len(h):.1f}%  ({len(h)} hours)")
     p(f"   Share of individual readings at or above 9:       {100 * sum(1 for _, v in j_pub if v >= 9) / len(j_pub):.1f}%")
-    p(f"   Average since Oct. 1, through Nov. 29:            {mean(v for _, v in between(J, OCT1, END)):.2f}")
+    p(f"   Average from Oct. 1 through 5:17 pm Nov. 23:      {mean(v for _, v in between(J, OCT1, PUBLICATION_TIME)):.2f}")
+    p(f"   Average from Oct. 1 through {END_LABEL}:              {mean(v for _, v in between(J, OCT1, END)):.2f}")
     p()
 
     # --- 4. Other units
-    p("4. The three other Holly Ridge units, each over its own record through Nov. 29")
+    p(f"4. The three other Holly Ridge units, each over its own record through {END_LABEL}")
     jd = {k: v for k, v in daily_means(j_end).items()}
     jn = defaultdict(int)
     for t, _ in j_end: jn[t.date()] += 1
@@ -311,7 +320,7 @@ def main():
     jh_all = hourly_means(j_end)
     def share(h, end): 
         v = [x for t, x in h.items() if t <= end]; return 100 * sum(1 for x in v if x >= 9) / len(v)
-    for label, end in [("Aug. 31", datetime(2026, 8, 31, 23, 59, 59)), ("Sept. 30", datetime(2026, 9, 30, 23, 59, 59)), ("Oct. 31", datetime(2026, 10, 31, 23, 59, 59)), ("Nov. 23", PUBLICATION_DAY_END), ("Nov. 29", END)]:
+    for label, end in [("Aug. 31", datetime(2026, 8, 31, 23, 59, 59)), ("Sept. 30", datetime(2026, 9, 30, 23, 59, 59)), ("Oct. 31", datetime(2026, 10, 31, 23, 59, 59)), ("Nov. 23", PUBLICATION_DAY_END), (END_LABEL, END)]:
         p(f"   through {label:9s} Johnese {share(jh_all, end):5.1f}% | Monroe {share(mon, end):5.1f}%")
     behind, day = 0, datetime(2026, 7, 29, 23, 59, 59)
     while day <= END:
@@ -327,7 +336,25 @@ def main():
     p(f"   Highest hourly average:                           {jh_all[hmax]:.1f} in the hour beginning {hmax} (Monroe that hour: {mon.get(hmax, float('nan')):.1f})")
     over = [v for _, v in j_end if v > 35]
     p(f"   Readings above 35:                                {len(over)} of {len(j_end)} ({100 * len(over) / len(j_end):.2f}%)")
-    p(f"   Average through Nov. 29 without them:             {mean(v for _, v in j_end if v <= 35):.2f} (with them: {jmean:.2f})")
+    p(f"   Average through {END_LABEL} without them:              {mean(v for _, v in j_end if v <= 35):.2f} (with them: {jmean:.2f})")
+    p()
+
+    # --- 8. Since publication
+    p(f"8. Since the story was published: Nov. 24 through {END_LABEL} (Johnese average of all readings / Monroe average of hourly values)")
+    j_after = between(J, AFTER_PUB, END)
+    m_after = [(t, v) for t, v in mon.items() if t >= AFTER_PUB]
+    p(f"   Whole period:                                     {mean(v for _, v in j_after):.2f} / {mean(v for _, v in m_after):.2f}")
+    jd_after = daily_means(j_after); md_after = daily_means(m_after)
+    higher = sum(1 for k in jd_after if k in md_after and jd_after[k] > md_after[k])
+    p(f"   Days the Johnese daily average was above Monroe's: {higher} of {len([k for k in jd_after if k in md_after])}")
+    p("   Daily averages:")
+    for k in sorted(jd_after):
+        p(f"      {k}:  {jd_after[k]:5.2f} / {md_after.get(k, float('nan')):5.2f}")
+    after = [r for r in j_end if r[0] >= AFTER_PUB]
+    t2, v2 = max(after, key=lambda r: r[1])
+    h2 = max((k for k in jh_all if k >= AFTER_PUB), key=jh_all.get)
+    p(f"   Highest single reading in this period:            {v2:.0f} at {t2}")
+    p(f"   Highest hourly average in this period:            {jh_all[h2]:.1f} in the hour beginning {h2} (Monroe that hour: {mon.get(h2, float('nan')):.1f})")
     with open(os.path.join(HERE, "results.txt"), "w") as f: f.write("\n".join(out) + "\n")
 
 if __name__ == "__main__":
