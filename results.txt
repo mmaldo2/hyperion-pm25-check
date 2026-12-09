@@ -1,11 +1,11 @@
 PM2.5 near Holly Ridge, Louisiana: figures and how they are computed
-Johnese monitor: 179167 readings, first 2026-07-22 13:26:00, last 2026-12-07 23:59:00
+Story monitor: 179167 readings, first 2026-07-22 13:26:00, last 2026-12-07 23:59:00
 
-1. Regional comparison, July 22 (Johnese monitor's first reading) through Dec. 7
-   Johnese home, average of all readings:   9.12
+1. Regional comparison, July 22 (story monitor's first reading) through Dec. 7
+   Story monitor, average of all readings:  9.12
    Monroe, the nearest official monitor:    9.25
-   Official monitors within 150 miles:       7 monitors | mean  9.04 | median  8.69 | range  8.07 to 11.06 | 3 above the Johnese average, 4 below
-   Official monitors within 200 miles:      20 monitors | mean  8.63 | median  8.39 | range  6.84 to 11.43 | 5 above the Johnese average, 15 below
+   Official monitors within 150 miles:       7 monitors | mean  9.04 | median  8.69 | range  8.07 to 11.06 | 3 above the story monitor's average, 4 below
+   Official monitors within 200 miles:      20 monitors | mean  8.63 | median  8.39 | range  6.84 to 11.43 | 5 above the story monitor's average, 15 below
 
    Every AirNow site within 205 miles that reported hourly PM2.5 in the period (3324 hours):
       site                         state miles  average  hours reported   last hour reported (UTC)
@@ -35,25 +35,25 @@ Johnese monitor: 179167 readings, first 2026-07-22 13:26:00, last 2026-12-07 23:
    Listed by AirNow for PM2.5 but no hourly PM2.5 in the period: El Dorado (AR, 75 mi, active); Alexandria (LA, 105 mi, inactive); Port Allen (LA, 144 mi, active); Madisonville (LA, 170 mi, active); Gaston (AL, 202 mi, inactive)
 
    The same comparison under other choices:
-      within 100 miles:               4 monitors | mean  8.93 | median  8.97 | range  8.08 to  9.68 | 2 above the Johnese average, 2 below
-      within 125 miles:               5 monitors | mean  9.35 | median  9.25 | range  8.08 to 11.06 | 3 above the Johnese average, 2 below
-      within 150 miles:               7 monitors | mean  9.04 | median  8.69 | range  8.07 to 11.06 | 3 above the Johnese average, 4 below
-      within 175 miles:              13 monitors | mean  9.17 | median  8.86 | range  7.20 to 11.43 | 5 above the Johnese average, 8 below
-      within 200 miles:              20 monitors | mean  8.63 | median  8.39 | range  6.84 to 11.43 | 5 above the Johnese average, 15 below
-      within 205 miles:              22 monitors | mean  8.66 | median  8.39 | range  6.84 to 11.43 | 6 above the Johnese average, 16 below
-      ten nearest:                   10 monitors | mean  9.48 | median  9.09 | range  8.07 to 11.43 | 5 above the Johnese average, 5 below
-      within 150 miles, no Monroe:    6 monitors | mean  9.00 | median  8.56 | range  8.07 to 11.06 | 2 above the Johnese average, 4 below
-      within 150 miles, only monitors still reporting in the last five days:  5 monitors | mean  8.76 | median  8.69 | range  8.07 to  9.68 | 2 above the Johnese average, 3 below
-   Counting only hours when the Johnese monitor was reporting (it was offline Sept. 11 to 24):
+      within 100 miles:               4 monitors | mean  8.93 | median  8.97 | range  8.08 to  9.68 | 2 above the story monitor's average, 2 below
+      within 125 miles:               5 monitors | mean  9.35 | median  9.25 | range  8.08 to 11.06 | 3 above the story monitor's average, 2 below
+      within 150 miles:               7 monitors | mean  9.04 | median  8.69 | range  8.07 to 11.06 | 3 above the story monitor's average, 4 below
+      within 175 miles:              13 monitors | mean  9.17 | median  8.86 | range  7.20 to 11.43 | 5 above the story monitor's average, 8 below
+      within 200 miles:              20 monitors | mean  8.63 | median  8.39 | range  6.84 to 11.43 | 5 above the story monitor's average, 15 below
+      within 205 miles:              22 monitors | mean  8.66 | median  8.39 | range  6.84 to 11.43 | 6 above the story monitor's average, 16 below
+      ten nearest:                   10 monitors | mean  9.48 | median  9.09 | range  8.07 to 11.43 | 5 above the story monitor's average, 5 below
+      within 150 miles, no Monroe:    6 monitors | mean  9.00 | median  8.56 | range  8.07 to 11.06 | 2 above the story monitor's average, 4 below
+      within 150 miles, only monitors still reporting in the last five days:  5 monitors | mean  8.76 | median  8.69 | range  8.07 to  9.68 | 2 above the story monitor's average, 3 below
+   Counting only hours when the story monitor was reporting (it was offline Sept. 11 to 24):
       Monroe:                        9.08
       within 150 miles:              mean 9.04
-   Hours when both reported, through 5:17 pm Nov. 23: 2557 hours | Johnese 9.25 | Monroe 9.45
-   Hours when both reported, through Dec. 7: 2899 hours | Johnese 9.05 | Monroe 9.07
-   Through Nov. 23 instead (Johnese average 9.32, Monroe 9.59):
-      within 150 miles:               7 monitors | mean  9.18 | median  8.95 | range  8.03 to 11.06 | 3 above the Johnese average, 4 below
-      within 200 miles:              20 monitors | mean  8.77 | median  8.50 | range  7.01 to 11.65 | 5 above the Johnese average, 15 below
+   Hours when both reported, through 5:17 pm Nov. 23: 2557 hours | story monitor 9.25 | Monroe 9.45
+   Hours when both reported, through Dec. 7: 2899 hours | story monitor 9.05 | Monroe 9.07
+   Through Nov. 23 instead (story monitor average 9.32, Monroe 9.59):
+      within 150 miles:               7 monitors | mean  9.18 | median  8.95 | range  8.03 to 11.06 | 3 above the story monitor's average, 4 below
+      within 200 miles:              20 monitors | mean  8.77 | median  8.50 | range  7.01 to 11.65 | 5 above the story monitor's average, 15 below
 
-   Monthly averages (Johnese / Monroe), by local calendar month:
+   Monthly averages (story monitor / Monroe), by local calendar month:
       2026-07:  11.43 / 12.97
       2026-08:  11.05 / 11.66
       2026-09:  10.12 / 10.06
@@ -62,10 +62,10 @@ Johnese monitor: 179167 readings, first 2026-07-22 13:26:00, last 2026-12-07 23:
       2026-12:   9.59 /  7.77
 
 2. EPA 24-hour standard is 35 (annual standard is 9.0)
-   Highest calendar-day average at the Johnese home: 21.18 on 2026-08-20
+   Highest calendar-day average at the story monitor: 21.18 on 2026-08-20
    Days above 35:                                    0 of 128
 
-3. Johnese record at publication (Nov. 23)
+3. Story monitor record at publication (Nov. 23)
    Average through end of day Nov. 23:               9.32
    Average through 5:17 pm Nov. 23:                  9.33
    Share of hourly averages at or above 9:           48.4%  (2655 hours)
@@ -74,35 +74,35 @@ Johnese monitor: 179167 readings, first 2026-07-22 13:26:00, last 2026-12-07 23:
    Average from Oct. 1 through Dec. 7:              7.68
 
 4. The three other Holly Ridge units, each over its own record through Dec. 7
-   unit_1969363  average 2.97 | last reading 2026-12-07 23:59:00 | 56.1% of readings in runs of 2+ hours at one value | Johnese average is 3.07 times this | daily correlation with Johnese unit 0.76 (123 days)
-   unit_1969351  average 3.68 | last reading 2026-09-24 10:25:00 | 38.6% of readings in runs of 2+ hours at one value | Johnese average is 2.48 times this | daily correlation with Johnese unit 0.74 (46 days)
-   unit_1969379  average 3.81 | last reading 2026-12-07 23:59:00 | 36.4% of readings in runs of 2+ hours at one value | Johnese average is 2.40 times this | daily correlation with Johnese unit 0.96 (123 days)
-   johnese       average 9.12 | last reading 2026-12-07 23:59:00 |  0.4% of readings in runs of 2+ hours at one value
+   unit_1969363  average 2.97 | last reading 2026-12-07 23:59:00 | 56.1% of readings in runs of 2+ hours at one value | story monitor's average is 3.07 times this | daily correlation with story monitor 0.76 (123 days)
+   unit_1969351  average 3.68 | last reading 2026-09-24 10:25:00 | 38.6% of readings in runs of 2+ hours at one value | story monitor's average is 2.48 times this | daily correlation with story monitor 0.74 (46 days)
+   unit_1969379  average 3.81 | last reading 2026-12-07 23:59:00 | 36.4% of readings in runs of 2+ hours at one value | story monitor's average is 2.40 times this | daily correlation with story monitor 0.96 (123 days)
+   story_monitor average 9.12 | last reading 2026-12-07 23:59:00 |  0.4% of readings in runs of 2+ hours at one value
    All AirBeam readings are whole numbers, so long runs at one value are expected when levels are low.
 
-5. Johnese running average from the first reading (average of all readings up to each moment)
+5. Story monitor running average from the first reading (average of all readings up to each moment)
    Peak after the first two days:                    11.54 at 2026-07-31 11:46:00
    Last moment it was 11.75 or higher:               2026-07-23 13:08:00
    Value at end of day Nov. 23:                      9.32
    End dates (July 24 on) where the average from the first reading rounds to 11.8: none
 
-6. Share of hourly values at or above 9 since July 22, as of each date (Johnese hourly averages / Monroe hourly values)
-   through Aug. 31   Johnese  67.4% | Monroe  76.5%
-   through Sept. 30  Johnese  63.3% | Monroe  66.2%
-   through Oct. 31   Johnese  55.6% | Monroe  57.9%
-   through Nov. 23   Johnese  48.4% | Monroe  50.6%
-   through Dec. 7    Johnese  46.2% | Monroe  47.0%
-   Days from July 29 on when Monroe's share was below the Johnese share: 0
+6. Share of hourly values at or above 9 since July 22, as of each date (story monitor hourly averages / Monroe hourly values)
+   through Aug. 31   story monitor  67.4% | Monroe  76.5%
+   through Sept. 30  story monitor  63.3% | Monroe  66.2%
+   through Oct. 31   story monitor  55.6% | Monroe  57.9%
+   through Nov. 23   story monitor  48.4% | Monroe  50.6%
+   through Dec. 7    story monitor  46.2% | Monroe  47.0%
+   Days from July 29 on when Monroe's share was below the story monitor's share: 0
 
-7. Short spikes at the Johnese home
+7. Short spikes at the story monitor
    Highest single reading:                           252 at 2026-08-26 21:30:00
    Highest hourly average:                           82.7 in the hour beginning 2026-08-20 13:00:00 (Monroe that hour: 11.2)
    Readings above 35:                                680 of 179167 (0.38%)
    Average through Dec. 7 without them:              8.93 (with them: 9.12)
 
-8. Since the story was published: Nov. 24 through Dec. 7 (Johnese average of all readings / Monroe average of hourly values)
+8. Since the story was published: Nov. 24 through Dec. 7 (story monitor average of all readings / Monroe average of hourly values)
    Whole period:                                     7.56 / 6.25
-   Days the Johnese daily average was above Monroe's: 10 of 14
+   Days the story monitor's daily average was above Monroe's: 10 of 14
    Daily averages:
       2026-11-24:   6.06 /  4.69
       2026-11-25:   4.83 /  4.47
@@ -120,3 +120,19 @@ Johnese monitor: 179167 readings, first 2026-07-22 13:26:00, last 2026-12-07 23:
       2026-12-07:   3.00 /  3.33
    Highest single reading in this period:            218 at 2026-12-03 17:06:00
    Highest hourly average in this period:            29.8 in the hour beginning 2026-12-03 17:00:00 (Monroe that hour: 7.7)
+
+9. Periods in the record at publication that reproduce the story's figures (average 11.8, 68% of hours at or above 9, highest reading 252)
+   Highest reading in the record at publication:     252 at 2026-08-26 21:30:00
+   Whole calendar days containing the 252 reading, with an average that rounds to 11.8:
+      2026-08-12 to 2026-08-29 (18 days): average 11.84 | 68.52% of hours at or above 9
+      2026-08-13 to 2026-08-26 (14 days): average 11.78 | 66.67% of hours at or above 9
+      2026-08-14 to 2026-08-27 (14 days): average 11.82 | 66.67% of hours at or above 9
+      2026-08-16 to 2026-09-01 (17 days): average 11.85 | 63.97% of hours at or above 9
+      2026-08-20 to 2026-09-02 (14 days): average 11.77 | 62.50% of hours at or above 9
+      2026-08-21 to 2026-08-26 ( 6 days): average 11.75 | 75.00% of hours at or above 9
+      2026-08-23 to 2026-08-26 ( 4 days): average 11.84 | 83.33% of hours at or above 9
+   Whole-day periods that match all three figures:   0
+   Periods starting and ending on any clock hour that match all three figures: 895
+      earliest start 2026-08-11 03:00:00 | latest start 2026-08-26 21:00:00
+      earliest end   2026-08-28 01:00:00 | latest end   2026-09-01 20:00:00  (hour beginning)
+      shortest 5.5 days | longest 19.9 days
