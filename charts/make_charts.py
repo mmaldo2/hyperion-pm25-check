@@ -121,7 +121,7 @@ def daily(name):
     rows=R.between(R.load_airbeam(name),None,R.END); g=defaultdict(list)
     for t,v in rows: g[t.date()].append(v)
     return {k:mean(v) for k,v in g.items() if len(v)>=720}
-dj=daily("story_monitor"); others={n:daily(n) for n in ("unit_1969379","unit_1969363","unit_1969351")}
+dj=daily("story_monitor"); others={n:daily(n) for n in ("unit_a","unit_b","unit_c")}
 alld=[date(2026,7,22)+timedelta(days=i) for i in range((R.END.date()-date(2026,7,22)).days+1)]
 fig,ax=frame("The newsroom's other three monitors read less than half as high","Daily average PM2.5 at each of the four Holly Ridge units. The story reports figures from one.")
 first=True

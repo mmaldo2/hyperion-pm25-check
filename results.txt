@@ -74,9 +74,9 @@ Story monitor: 179167 readings, first 2026-07-22 13:26:00, last 2026-12-07 23:59
    Average from Oct. 1 through Dec. 7:              7.68
 
 4. The three other Holly Ridge units, each over its own record through Dec. 7
-   unit_1969363  average 2.97 | last reading 2026-12-07 23:59:00 | 56.1% of readings in runs of 2+ hours at one value | story monitor's average is 3.07 times this | daily correlation with story monitor 0.76 (123 days)
-   unit_1969351  average 3.68 | last reading 2026-09-24 10:25:00 | 38.6% of readings in runs of 2+ hours at one value | story monitor's average is 2.48 times this | daily correlation with story monitor 0.74 (46 days)
-   unit_1969379  average 3.81 | last reading 2026-12-07 23:59:00 | 36.4% of readings in runs of 2+ hours at one value | story monitor's average is 2.40 times this | daily correlation with story monitor 0.96 (123 days)
+   unit_b        average 2.97 | last reading 2026-12-07 23:59:00 | 56.1% of readings in runs of 2+ hours at one value | story monitor's average is 3.07 times this | daily correlation with story monitor 0.76 (123 days)
+   unit_c        average 3.68 | last reading 2026-09-24 10:25:00 | 38.6% of readings in runs of 2+ hours at one value | story monitor's average is 2.48 times this | daily correlation with story monitor 0.74 (46 days)
+   unit_a        average 3.81 | last reading 2026-12-07 23:59:00 | 36.4% of readings in runs of 2+ hours at one value | story monitor's average is 2.40 times this | daily correlation with story monitor 0.96 (123 days)
    story_monitor average 9.12 | last reading 2026-12-07 23:59:00 |  0.4% of readings in runs of 2+ hours at one value
    All AirBeam readings are whole numbers, so long runs at one value are expected when levels are low.
 

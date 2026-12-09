@@ -14,20 +14,20 @@ This repository reproduces the figures in my review of the Gulf States Newsroom 
 | `data/official_hourly.csv` | Hourly PM2.5 from each of those sites that reported any |
 | `charts/` | Six charts and the script that draws them (`make_charts.py`, needs matplotlib) |
 
-Run `python3 reproduce.py` to compute from the snapshot. Add `--download` to pull the four AirBeam records again from AirCasting first (about a minute). Add `--download-official` to pull the official data again from AirNow (about 3,370 files of roughly 0.7 MB each, so it is slow).
+Run `python3 reproduce.py` to compute from the snapshot. The AirBeam readings are included as frozen CSV files. Add `--download-official` to pull the official data again from AirNow (about 3,370 files of roughly 0.7 MB each, so it is slow).
 
 ## Where the data comes from
 
 The snapshot was downloaded on Dec. 8, 2026, and covers July 21 through Dec. 7, 2026. It replaces an earlier snapshot, downloaded on Nov. 30 and covering through Nov. 29, which is in this repository's history. No official hourly value in the earlier snapshot had changed when the data was downloaded again.
 
-**AirBeam monitors.** The four AirBeam Mini sessions are public on AirCasting (aircasting.org), the platform the monitors upload to, under the username "Drew Hawkins":
+**AirBeam monitors.** The four AirBeam Mini records come from AirCasting (aircasting.org):
 
 | Unit | First reading | Last reading in snapshot |
 |---|---|---|
 | The unit in the story | July 22, 1:26 pm | Dec. 7 |
-| Second unit | July 21, 6:40 pm | Dec. 7 |
-| Third unit | July 21, 3:13 pm | Dec. 7 |
-| Fourth unit | July 21, 1:22 pm | Sept. 24 |
+| Unit A | July 21, 6:40 pm | Dec. 7 |
+| Unit B | July 21, 3:13 pm | Dec. 7 |
+| Unit C | July 21, 1:22 pm | Sept. 24 |
 
 The unit in the story is called the story's monitor below.
 

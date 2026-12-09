@@ -4,7 +4,6 @@ Reproduces the figures cited about PM2.5 readings near Holly Ridge, Louisiana.
 
 Usage:
     python3 reproduce.py                       # compute from the CSV snapshot in ./data
-    python3 reproduce.py --download            # re-download the four AirBeam records from AirCasting, then compute
     python3 reproduce.py --download-official   # re-download the official hourly data from AirNow, then compute
                                                # (about 3,150 files of roughly 0.7 MB each; slow)
 
@@ -13,20 +12,14 @@ Standard library only. Python 3.8+.
 AirBeam timestamps are local clock time (US Central), as AirCasting publishes them.
 Official-monitor timestamps are the UTC beginning of each hour, as AirNow publishes them.
 """
-import csv, json, math, os, sys, subprocess, urllib.request, calendar
+import csv, math, os, sys, subprocess, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
-AIRCASTING = "https://aircasting.org/api/v3/fixed_measurements?stream_id={sid}&start_time={t0}&end_time={t1}"
 AIRNOW = "https://files.airnowtech.org/airnow/{y}/{ymd}/HourlyData_{ymdh}.dat"
-
-# AirCasting stream IDs for the four sessions posted under the username "Drew Hawkins".
-# "story_monitor" is the unit the story reports figures from (session 1969544).
-# The three other units are named here by AirCasting session ID.
-AIRBEAM = {"story_monitor": 2913029, "unit_1969379": 2912716, "unit_1969363": 2912648, "unit_1969351": 2912600}
 
 # Reference point for distances: Holly Ridge, to two decimal places (about half a mile).
 REF_LAT, REF_LON = 32.55, -91.66
@@ -39,8 +32,6 @@ PUBLICATION_TIME = datetime(2026, 11, 23, 17, 17)          # time shown on the a
 END = datetime(2026, 12, 7, 23, 59, 59)                    # last complete day in the snapshot
 END_LABEL = "Dec. 7"
 OCT1 = datetime(2026, 10, 1)
-SNAPSHOT_FROM = datetime(2026, 7, 20)
-SNAPSHOT_TO = datetime(2026, 12, 8)                        # exclusive
 
 # The same periods for official monitors, as UTC hour beginnings.
 OFF_START = datetime(2026, 7, 22, 18)       # hour beginning 1 pm CDT July 22, which contains the story monitor's first reading
@@ -57,24 +48,6 @@ def get(url, timeout=240):
             return r.read()
     except Exception:
         return subprocess.run(["curl", "-sL", "-m", str(timeout), "--retry", "3", url], capture_output=True).stdout
-
-def ms(dt):
-    return calendar.timegm(dt.timetuple()) * 1000
-
-def download_airbeam():
-    os.makedirs(DATA, exist_ok=True)
-    for name, sid in AIRBEAM.items():
-        rows, t = [], SNAPSHOT_FROM
-        while t < SNAPSHOT_TO:
-            t2 = min(t + timedelta(days=7), SNAPSHOT_TO)
-            for m in json.loads(get(AIRCASTING.format(sid=sid, t0=ms(t), t1=ms(t2) - 1)).decode("utf-8")):
-                rows.append((datetime(1970, 1, 1) + timedelta(milliseconds=m["time"]), float(m["value"])))
-            t = t2
-        rows.sort(key=lambda r: r[0])
-        with open(os.path.join(DATA, f"airbeam_{name}.csv"), "w", newline="") as f:
-            w = csv.writer(f); w.writerow(["local_time", "pm25_ug_m3"])
-            w.writerows((t.strftime("%Y-%m-%d %H:%M:%S"), v) for t, v in rows)
-        print(f"downloaded airbeam_{name}: {len(rows)} readings")
 
 def airnow_hour(utc, wanted):
     """PM2.5 rows for the wanted site IDs from one AirNow hourly file."""
@@ -195,7 +168,8 @@ def summarize(st, ids, j):
 
 
 def main():
-    if "--download" in sys.argv: download_airbeam()
+    if "--download" in sys.argv:
+        sys.exit("AirBeam live download is no longer supported. Run without --download to use the saved readings.")
     if "--download-official" in sys.argv: download_official()
     J = load_airbeam("story_monitor"); sites = load_sites(); off = load_official()
     first = J[0][0]
@@ -282,7 +256,7 @@ def main():
     jd = {k: v for k, v in daily_means(j_end).items()}
     jn = defaultdict(int)
     for t, _ in j_end: jn[t.date()] += 1
-    for name in ["unit_1969363", "unit_1969351", "unit_1969379", "story_monitor"]:
+    for name in ["unit_b", "unit_c", "unit_a", "story_monitor"]:
         rows = between(load_airbeam(name), None, END); m = mean(v for _, v in rows); share, longest = flat_share(rows)
         extra = ""
         if name != "story_monitor":
