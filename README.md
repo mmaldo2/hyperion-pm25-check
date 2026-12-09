@@ -9,7 +9,7 @@ This repository reproduces the figures in my review of the Gulf States Newsroom 
 | `reproduce.py` | One script, standard-library Python, that computes every figure |
 | `results.txt` | The script's output from the snapshot in `data/` |
 | `data/airbeam_story_monitor.csv` | Minute readings from the monitor the story reports on |
-| `data/airbeam_unit_<session ID>.csv` | Minute readings from the three other Holly Ridge units |
+| `data/airbeam_unit_*.csv` | Minute readings from the three other Holly Ridge units |
 | `data/official_sites.csv` | Every AirNow PM2.5 site within 205 miles of Holly Ridge, with coordinates |
 | `data/official_hourly.csv` | Hourly PM2.5 from each of those sites that reported any |
 | `charts/` | Six charts and the script that draws them (`make_charts.py`, needs matplotlib) |
@@ -22,18 +22,14 @@ The snapshot was downloaded on Dec. 8, 2026, and covers July 21 through Dec. 7, 
 
 **AirBeam monitors.** The four AirBeam Mini sessions are public on AirCasting (aircasting.org), the platform the monitors upload to, under the username "Drew Hawkins":
 
-| Unit | Session ID | PM2.5 stream ID | First reading | Last reading in snapshot |
-|---|---|---|---|---|
-| The unit in the story | 1969544 | 2913029 | July 22, 1:26 pm | Dec. 7 |
-| Second unit | 1969379 | 2912716 | July 21, 6:40 pm | Dec. 7 |
-| Third unit | 1969363 | 2912648 | July 21, 3:13 pm | Dec. 7 |
-| Fourth unit | 1969351 | 2912600 | July 21, 1:22 pm | Sept. 24 |
+| Unit | First reading | Last reading in snapshot |
+|---|---|---|
+| The unit in the story | July 22, 1:26 pm | Dec. 7 |
+| Second unit | July 21, 6:40 pm | Dec. 7 |
+| Third unit | July 21, 3:13 pm | Dec. 7 |
+| Fourth unit | July 21, 1:22 pm | Sept. 24 |
 
-The unit in the story is called the story's monitor below. The other three units are identified by session ID only.
-
-Any stream can be downloaded directly:
-
-`https://aircasting.org/api/v3/fixed_measurements?stream_id=<ID>&start_time=<ms>&end_time=<ms>`
+The unit in the story is called the story's monitor below.
 
 **Official monitors.** Hourly values come from AirNow's own hourly files, not from a republished copy:
 
